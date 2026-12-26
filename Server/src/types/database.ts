@@ -60,7 +60,7 @@ interface RecipeIngredientsTable {
     measurement_unit: string;
 }
 
-interface IronTrackerDatabase {
+export interface IronTrackerDatabase {
     users: UsersTable;
     articles: ArticlesTable;
     meals: MealsTable;
@@ -69,5 +69,3 @@ interface IronTrackerDatabase {
     food_logs: FoodLogsTable;
     recipe_ingredients: RecipeIngredientsTable;
 }
-
-export type {IronTrackerDatabase};
