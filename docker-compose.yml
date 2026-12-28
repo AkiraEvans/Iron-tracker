@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: iron-tracker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: irontracker
+      POSTGRES_PASSWORD: Fe2655
+      POSTGRES_DB: iron_tracker
+    ports:
+      - "5434:5432"
+    volumes:
+      - iron_tracker_data:/var/lib/postgresql/data
+
+volumes:
+  iron_tracker_data:
