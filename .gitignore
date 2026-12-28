@@ -4,6 +4,7 @@ node_modules/
 # Environment variables (private information)
 .env
 .env.*
+!.env.example
 
 # Compiled output
 dist/
