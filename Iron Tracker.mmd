@@ -1,0 +1,69 @@
+classDiagram
+    direction TB
+
+    class Users {
+        +int user_id PK
+        +string username
+        +string name
+        +string email UK
+        +string password_hash
+        +string profile_pic
+        +string theme
+        +timestamp created_at
+    }
+
+    class Foods {
+        +int food_id PK
+        +string name
+        +decimal iron_per_100g
+        +decimal calories
+        +decimal protein
+        +decimal carbohydrates
+        +decimal fat
+    }
+
+    class Meals {
+        +int meal_id PK
+        +int user_id FK
+        +string meal_type
+        +date meal_date
+    }
+
+    class FoodLogs {
+        +int log_id PK
+        +int meal_id FK
+        +int food_id FK
+        +decimal quantity
+        +string measurement_unit
+        +decimal iron_consumed
+    }
+
+    class Recipes {
+        +int recipe_id PK
+        +int user_id FK
+        +string name
+        +string instructions
+        +boolean is_saved
+    }
+
+    class RecipeIngredients {
+        +int recipe_ingredient_id PK
+        +int recipe_id FK
+        +int food_id FK
+        +decimal quantity
+        +string measurement_unit
+    }
+
+    class Articles {
+        +int article_id PK
+        +string title
+        +string content
+        +string url
+    }
+
+    Users "1" --> "0..*" Meals : creates
+    Users "1" --> "0..*" Recipes : saves
+    Meals "1" --> "0..*" FoodLogs : contains
+    Foods "1" --> "0..*" FoodLogs : referenced by
+    Recipes "1" --> "0..*" RecipeIngredients : contains
+    Foods "1" --> "0..*" RecipeIngredients : used in
